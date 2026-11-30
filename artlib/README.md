@@ -121,3 +121,51 @@ Try one: `python3 -m kaomojilang tools/kaomojilang/examples/face_5_artlib.kmj --
 the main pipe, which drops to a flared spout (where the mud pours onto the singer), and a tangle of pipes comes in from the left and from above, T-ing into the main pipe,
 with flanges, bolts, rust and drips; two pipes go up through the tank. `seed` picks how many pipes there are and where they run. The picture is 22 x 28 units;
 the pipes leave it at the left and the top for the scenery to carry on, and the spout is at 68% of the width, at the bottom.
+
+## Music-video assets
+
+Parametric, animated generators for the NIN and Aphex Twin demos. Each file is one symbol with a main function (call it from a `make_assets.py` to write frames) and a default `generate(seed)`. Most take `style="grime"` (rust, mud, a near black outline; for NIN) or `style="acid"` (candy colours, a thick purple outline; for Aphex Twin) and a `phase` 0..1 that loops seamlessly, so write N frames and load them with `svgs("svg/name_*.svg", fps=N)`.
+
+| symbol | function | kinds / options | size (cells) |
+|---|---|---|---|
+| 💩 | mud and the people in it | `hunch`, `cycles`, `throw` | |
+| 👯 | `girl`, `face`, `mud_over` | mud girls, close-up faces, mud overlays | |
+| 🎛 | rigs | synths and drum machines with blinking lights | |
+| 🔊 | speakers | speaker walls, feedback rings | |
+| 📺 | `tv(kind, phase, variant, style)` | static, bars, face, scope, text, off | 6 x 5 |
+| 💿 | `deck(phase, variant, style, hands)` | two decks and a mixer, optional scratching hands | 14 x 6.2 |
+| 📼 | `reel(phase, variant, style)` | reel-to-reel with VU needles | 8 x 6.7 |
+| ⚙ | `machine(kind, ...)` | gears, piston, conveyor, fan | 6 x 6 |
+| 💡 | `lamp(kind, ...)` | bulb, strobe, mover, neon (6 signs: smiley, bolt, arrow, skull, star, heart) | 4x8, 4x4, 5x8.5, 5x5 |
+| 🐀 | `vermin(kind, ...)` | rat, roach, flies | 3x1.5, 2x2.2, 3x3 |
+| 🔥 | `fire(kind, ...)` | barrel, torch, candle, pile | 4 x 6 |
+| 🏭 | `skyline(phase, variant, style)` | industrial skyline, tiles horizontally | 60 x 14 |
+| 😁 | `person(kind, variant, phase, mud, cycles, style)`, `face(...)` | suit, leather, hoodie, dress; big grin face | 7 x 9.2 |
+| 🪦 | `grave(kind, ...)` | round, cross, obelisk, angel, mound (a hand clawing out) | 4 x 5 |
+| 👻 | `ghost(kind, ...)` | sheet, wisp, skull (green fire), grin | 4 x 5 |
+| 🧟 | `zombie(kind, phase, variant, style, cycles)` | walk, lurch, rise (out of a mound), crawl | 7x9.2, crawl 9x5 |
+| 🦇 | `bats(kind, ...)` | one, swarm, moon (clouds and a bat crossing) | 3x2, 8x5, 6x6 |
+| 🌳 | `dead(kind, ...)` | tree (with a crow), fence (tiles), gate, lantern; all with drifting mist | 6x7.5, 6x3, 6x5.5, 2.5x5.5 |
+| 🧪 | `glass(kind, ...)` | flask, beaker, tubes (a rack), tank (a tentacled specimen) | 4x5, 4x5, 6x4.5, 5x6 |
+| 🧬 | `helix(kind, ...)` | dna (turning), cell, virus, molecule | 3x6, 4x4, 4x4, 5x4 |
+| 🔬 | `scope(kind, ...)` | microscope, petri, jar (a floating eye), view (squirming microbes) | 5x5.5, 4x4, 3.5x5, 5x5 |
+| ⚛ | `reactor(kind, ...)` | atom, core (containment glass), tesla (arcs), portal | 5x5, 4x6, 5x6, 5x5 |
+| 🥼 | `scientist(kind, variant, phase, style, cycles)` | coat, hazmat, mad, android | 7 x 9.2 |
+| 🚨 | `alarm(kind, ...)` | siren, hazard sign, console, screen (scope, bars, radar) | 5x5, 5x4.5, 7x3.5, 6x4 |
+| 🤖 | `robot(kind, ...)` | arm, drone, walker, head | 5x5.5, 4x3, 3x4.5, 4x4 |
+| 👄 | `mouth(kind, phase, variant, style, cycles)` | grin, sing, lick (a tongue sweeping), chew; lips and teeth to a fast beat (16 frames, 4 beats) | 32 x 18 |
+| 👁 | `eye(kind, phase, variant, style, cycles)` | close (pulsing pupil, blink, bloodshot), machine (a gear iris in a riveted face), flip (alternates the two) | 32 x 18 |
+| 🛸 | `ufo(kind, phase, variant, style, who)` | saucer, mother (a mothership), beam, abduct (somebody lifted up the beam: cow, person, bale) | 6x3, 12x5, 6x10, 6x10 |
+| 👽 | `alien(kind, variant, phase, style, cycles)`, `portrait(...)` | grey, tall, blob, cyclops; big faces for close-ups | 7x9.2, portrait 32x18 |
+| 🐄 | `cow(kind, ...)`, `portrait(...)` | stand (chewing), dance (head banging), float; a huge chewing face | 5x3.5, portrait 32x18 |
+| 🌽 | `farm(kind, ...)` | corn, barn, windmill, silo, scarecrow, circle (a crop circle) | 4x5, 7x5.5, 4x6.5, 2.5x6, 3x5, 8x3 |
+| 🍔 | `fate(kind, phase, variant, style)` | what happens to the cows inside the mothership: probe (a table, a scanner lamp), tank (sparks), mill (a conveyor into a burger machine), clone (five pods), party (a DJ cow), orbit (a cow in a space helmet) | 32 x 18 |
+| 🌌 | `sky(kind, phase, variant, style, w, h)` | stars (shooting stars), planet (rings, moons), galaxy, nebula | 32 x 18 |
+| 🌀 | `hypno(kind, phase, variant, w, h)` | tunnel, spiral, sunburst, glitch, grid, checker | 32 x 18 |
+
+See each file's docstring for every parameter. To look at everything at once:
+
+    python3 tools/artlib_sheet.py sheet.png            # every family, both looks
+    python3 tools/artlib_sheet.py rats.gif --only 🐀 --gif
+
+Tests: `tools/kaomojilang/tests/test_artlib_assets.py` (valid SVG, sized, deterministic, animated, light enough for a crowd, the machines loop without a jump).
