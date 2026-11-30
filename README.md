@@ -1,8 +1,7 @@
 # Prowl2D
-
-https://x.com/panjeadev/status/2125269561947865120
-
-![editor.gif](editor.gif)
+- https://x.com/panjeadev/status/2125269561947865120
+- https://x.com/panjeadev/status/2125744981097034079
+- https://x.com/panjeadev/status/2126032143415755082
 
 ![SlimeJumpDestructSand: the slime digs down a ruined brick building; sand pours, water drains, boulders and crates burst](Samples/SlimeJumpDestructSand/slimejumpdestructsand.gif)
 
