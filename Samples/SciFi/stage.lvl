@@ -1,0 +1,281 @@
+## SciFi: a mad science lab that never stops. The stage on the left is the mad scientist's (three androids at the consoles, tanks of specimens, reactor cores and tesla coils
+## sparking behind them); the lab floor on the right is a crowd of scientists, hazmat suits, androids and the experiments that got out, all dancing. Windows on the night, banks of
+## screens, benches of glassware, microscopes and helixes, sirens, drones and robots. Everything is drawn by artlib/ (the acid look).
+## The mud of NIN is here too: it runs over the floors, pours from a pipe onto the mad scientist, cakes everybody, and is thrown by the crowd.
+## Run  python3 make_assets.py  first (it draws the frames in svg/).
+##   python3 ../../tools/levelang export-html stage.lvl -o scifi_chaos.html
+##   python3 ../../tools/levelang scene stage.lvl --sheet /tmp/stage.png --at 0,6,12,18
+meta(width=130, height=178)
+background("#12102a", "#2a2450")
+
+W, H = 130, 58
+DECK = 48                       ## the top of the stage floor (steel)
+BANK = 53                       ## the top of the lab floor
+LIP = 56                        ## x where the stage ends and the lab floor begins
+BENCH = 45                      ## the top of the long bench on the right: the glassware sits on it, over the heads of the crowd
+
+## ---------------------------------------------------------------- tiles
+def mk(name, *attrs):
+    return __tile__(name, "", list(attrs))
+
+def sq(name, pattern, w, h, fps=5):
+    return mk(name, svgs("svg/" + pattern, fps=fps), size(w, h))
+
+def E(name, w, h, fps=5):                                ## an equipment loop: svg/NAME_*.svg, 8 frames, a slow loop
+    return sq(name, name + "_*.svg", w, h, fps)
+
+def 🧱 -> fill("#322c5a"), solid:
+
+def 🟪 -> fill("#241f48"), solid:
+
+def 🟫 -> fill("#33241a"), solid:
+
+def 🔩 -> fill("#7a72b8"), bg:
+
+def 🌊 -> svgs("svg/mud_*.svg", fps=8), size(8, 2):
+
+def 💧 -> svgs("svg/fall_*.svg", fps=12), size(2, 8):
+
+def 🔲 -> svg:
+<svg viewBox="0 0 1 1"></svg>
+
+def ⬛ -> fill("#161335"), bg:
+
+def 🟦 -> fill("#1d1945"), bg:
+
+def 🔳 -> fill("#2f2a63"), bg:
+
+def 🔷 -> fill("#3b3578"), bg:
+
+## the screens, the glassware, the helixes, the microscopes, the reactors, the alarms, the robots, the machines, the lamps
+TV = [E("tv_static", 6, 5), E("tv_bars", 6, 5), E("tv_face", 6, 5), E("tv_scope", 6, 5), E("tv_text", 6, 5)]
+TUBES, TUBES2, FLASK, FLASK2, BEAKER = E("glass_tubes", 6, 4.5), E("glass_tubes2", 6, 4.5), E("glass_flask", 4, 5), E("glass_flask2", 4, 5), E("glass_beaker", 4, 5)
+TANK = [E("glass_tank0", 5, 6), E("glass_tank1", 5, 6), E("glass_tank2", 5, 6)]
+DNA = [E("helix_dna0", 3, 6), E("helix_dna1", 3, 6), E("helix_dna2", 3, 6)]
+CELL, VIRUS, MOLECULE = E("helix_cell", 4, 4), E("helix_virus", 4, 4), E("helix_molecule", 5, 4)
+MICRO, PETRI, JAR, VIEW = E("scope_microscope", 5, 5.5), E("scope_petri", 4, 4), E("scope_jar", 3.5, 5), E("scope_view", 5, 5)
+ATOM, CORE0, CORE1, TESLA, PORTAL = E("reactor_atom", 5, 5), E("reactor_core0", 4, 6), E("reactor_core1", 4, 6), E("reactor_tesla", 5, 6, 12), E("reactor_portal", 5, 5)
+SIREN = [E("alarm_siren0", 5, 5), E("alarm_siren1", 5, 5)]
+HAZARD = E("alarm_hazard", 5, 4.5, 4)
+CONSOLE = [E("alarm_console0", 7, 3.5, 12), E("alarm_console1", 7, 3.5, 12)]
+SCREEN = [E("alarm_screen0", 6, 4, 12), E("alarm_screen1", 6, 4, 12)]
+ARM, WALKER = E("robot_arm", 5, 5.5), E("robot_walker", 3, 4.5)
+DRONE = [E("robot_drone0", 4, 3), E("robot_drone1", 4, 3)]
+HEAD = [E("robot_head0", 4, 4), E("robot_head1", 4, 4), E("robot_head2", 4, 4)]
+GEARS, PISTON, CONVEYOR, FAN = E("machine_gears", 6, 6), E("machine_piston", 6, 6), E("machine_conveyor", 6, 6), E("machine_fan", 6, 6)
+BULB, STROBE, MOVER = E("lamp_bulb", 4, 8), E("lamp_strobe", 4, 4, 4), E("lamp_mover", 5, 8.5)
+NEON = [E("neon_" + str(v), 5, 5) for v in range(6)]
+
+## the people: 12 frames of fast dancing (3 beats a loop), the back rows have 6; the hero and the androids move faster
+CROWD = [sq("crowd" + str(i), "crowd_" + str(i) + "_*.svg", 2.7, 3.55, 12) for i in range(9)]
+CROWD_FAR = [sq("crowdfar" + str(i), "crowdfar_" + str(i) + "_*.svg", 2.7, 3.55, 6) for i in range(9)]
+ZOMBIE = [sq("zombie" + str(i), "zombie_" + str(i) + "_*.svg", 2.7, 3.55, 12) for i in range(3)]
+ZOMBIE_FAR = [sq("zombiefar" + str(i), "zombiefar_" + str(i) + "_*.svg", 2.7, 3.55, 6) for i in range(3)]
+HERO = sq("hero", "hero_*.svg", 8.4, 11, 16)
+ANDROID = [sq("android" + str(i), "android_" + str(i) + "_*.svg", 5.3, 7, 12) for i in range(3)]
+
+## ---------------------------------------------------------------- the floors
+place(🔲, 0, -132)
+place(🔲, W - 1, H - 1)
+for cx in range(0, LIP):                           ## the stage: a steel deck
+    for cy in range(DECK, H):
+        place(🧱, cx, cy)
+for cx in range(LIP, W):                           ## the lab floor, lower
+    for cy in range(BANK, H):
+        place(🟫, cx, cy)
+for cy in range(DECK, BANK):                       ## the step down
+    place(🧱, LIP, cy)
+skin(🧱, wobble=0.0, corner=0.05, outline="#14102c", outline_width=0.12, seed=2)
+skin(🟫, wobble=0.18, outline="#1d130c", outline_width=0.12, seed=5)
+
+## ---------------------------------------------------------------- the back wall: night windows, screens, signs
+with layer("wall", parallax=1.0):
+    place(⬛, -2, -2, size=(W + 4, BANK + 2))
+    place(🟦, -2, 28, size=(W + 4, BANK - 28))
+    for i in range(6):                              ## windows on a night of hypnotic colours
+        place(🔷, 3 + i * 21, 3.4, size=(18.4, 10.6))
+    place(sq("win0", "hypno_grid_*.svg", 16, 9, 12), 4.2, 4.2)
+    place(sq("win1", "hypno_tunnel_*.svg", 16, 9, 12), 25.2, 4.2)
+    place(sq("win2", "hypno_grid_*.svg", 16, 9, 12), 46.2, 4.2)
+    place(sq("win3", "hypno_sunburst_*.svg", 16, 9, 12), 67.2, 4.2)
+    place(sq("win4", "hypno_spiral_*.svg", 16, 9, 12), 88.2, 4.2)
+    place(sq("win5", "hypno_checker_*.svg", 16, 9, 12), 109.2, 4.2)
+    for i in range(3):                              ## the screens over the stage
+        place(TV[i], 3 + i * 7, 16)
+    for i in range(5):                              ## and a bank of them over the lab
+        place(TV[(i + 2) % 5], 62 + i * 7.2, 16)
+    place(NEON[0], 25, 21)                          ## the signs
+    place(NEON[1], 41, 21)
+    place(NEON[2], 91, 21)
+    place(NEON[3], 100, 21)
+    place(NEON[4], 109, 21)
+    place(NEON[5], 118, 21)
+    place(HEAD[0], 66, 24)                          ## watching heads
+    place(HEAD[1], 80, 24)
+    place(HEAD[2], 118, 31)
+    place(SIREN[0], 55, 15)
+    place(SIREN[1], 123, 14)
+    place(HAZARD, 56, 36)
+    place(SCREEN[0], 62, 30)
+    place(SCREEN[1], 70, 30)
+    place(FAN, 80, 29)
+    place(GEARS, 88, 30)
+    place(PISTON, 96, 30)
+    place(CONVEYOR, 104, 31)
+
+with layer("lamps", parallax=1.0):                 ## hanging lamps and the movers whose beams the director sweeps
+    place(MOVER, 16, -1)
+    place(MOVER, 36, -2)
+    place(MOVER, 52, -1)
+    place(STROBE, 1, 0)
+    place(STROBE, 57, 0)
+    place(BULB, 70, -1)
+    place(BULB, 100, -1)
+    place(BULB, 122, -1)
+
+## the long bench on the right: glassware, microscopes, helixes, over the heads of the crowd
+with layer("bench", parallax=1.0):
+    place(🔳, 58, BENCH, size=(72, 1.2))
+    for lx in (60, 76, 92, 108, 124):
+        place(🔳, lx, BENCH + 1, size=(1.2, 8))
+    place(TUBES, 60, BENCH - 4.5)
+    place(FLASK, 67, BENCH - 5)
+    place(BEAKER, 72, BENCH - 5)
+    place(MICRO, 77, BENCH - 5.5)
+    place(PETRI, 83, BENCH - 4)
+    place(TANK[1], 88, BENCH - 6)
+    place(CELL, 94, BENCH - 4)
+    place(VIRUS, 99, BENCH - 4)
+    place(MOLECULE, 104, BENCH - 4)
+    place(JAR, 110, BENCH - 5)
+    place(TUBES2, 114.5, BENCH - 4.5)
+    place(FLASK2, 121, BENCH - 5)
+
+## ---------------------------------------------------------------- the stage's back line: coils, cores, tanks and helixes
+with layer("stage_back", parallax=1.0):
+    place(TESLA, 1, DECK - 6)
+    place(CORE0, 7, DECK - 6)
+    place(DNA[0], 12, DECK - 6)
+    place(TANK[0], 16, DECK - 6)
+    place(TANK[2], 32, DECK - 6)
+    place(DNA[1], 38, DECK - 6)
+    place(CORE1, 42, DECK - 6)
+    place(TESLA, 47.5, DECK - 6)
+    place(PORTAL, 49.5, DECK - 12)
+    place(ATOM, 17, DECK - 20)
+    place(HERO, 22.6, DECK - 11 * 0.957)             ## the mad scientist, centre stage, between the tanks
+    place(ARM, 51.5, DECK - 5.5)
+
+## the drain pipe from the ceiling over the mad scientist: it pours mud on his head, and the mud runs across the floor and over the lip into the lab
+with layer("pipe", parallax=1.0):
+    place(🔩, 25.8, -2, size=(2.4, 31))
+    place(🔩, 25.2, 28, size=(3.6, 1.2))
+
+## ---------------------------------------------------------------- the crowd: scientists, hazmat suits, androids, and the experiments that got out
+seed(8)
+def at(tile, x, feet, h, flip=True):               ## the people are 70 x 92 (feet at 95.7% of the height)
+    place(tile, x, feet - 0.957 * h, size=(h * 0.76, h), flip=flip)
+
+with layer("crowd_far", parallax=1.0, haze=("#241f48", 0.3)):
+    cx = LIP + 3
+    while cx < W - 1:
+        if chance(0.9):
+            if chance(0.15):
+                at(choice(ZOMBIE_FAR), cx + rand() * 0.6, BANK - 2.6, 1.9 + rand() * 0.3)
+            else:
+                at(choice(CROWD_FAR), cx + rand() * 0.6, BANK - 2.6, 1.9 + rand() * 0.3)
+        cx += 1.1
+with layer("crowd_mid", parallax=1.0, haze=("#241f48", 0.12)):
+    cx = LIP + 2
+    while cx < W - 1:
+        if chance(0.85):
+            if chance(0.12):
+                at(choice(ZOMBIE_FAR), cx + rand() * 0.7, BANK - 1.0, 2.6 + rand() * 0.4)
+            else:
+                at(choice(CROWD_FAR), cx + rand() * 0.7, BANK - 1.0, 2.6 + rand() * 0.4)
+        cx += 1.2
+with layer("crowd_near", parallax=1.0):
+    cx = LIP + 1.5
+    while cx < W - 1:
+        if chance(0.9):
+            if chance(0.15):
+                at(choice(ZOMBIE), cx + rand() * 1.1, BANK + 0.5, 3.5 + rand() * 0.6, flip=chance(0.9))
+            else:
+                at(choice(CROWD), cx + rand() * 1.1, BANK + 0.5, 3.5 + rand() * 0.6, flip=chance(0.9))
+        cx += 1.8
+
+## ---------------------------------------------------------------- the mud: it pours onto the stage, floods the floor, runs over the lip and fills the lab floor
+for cx in range(0, LIP, 8):
+    place(🌊, cx, DECK - 1.15)
+for cy in range(DECK - 1, BANK - 1, 8):
+    place(💧, LIP - 1, cy)
+for cx in range(LIP, W, 8):
+    place(🌊, cx, BANK - 1.2)
+
+## ---------------------------------------------------------------- in front: the band at the consoles, and the machines that wander
+CONX = [4, 13.5, 33]                                 ## the consoles (7 x 3.5) in front of the stage, an android behind each
+with layer("band", parallax=1.0, over=True):
+    place(ANDROID[0], CONX[0] + 0.9, DECK - 0.2 - 0.957 * 7)
+    place(ANDROID[1], CONX[1] + 1.0, DECK - 0.2 - 0.957 * 7, flip=True)
+    place(ANDROID[2], CONX[2] + 1.0, DECK - 0.2 - 0.957 * 7)
+    place(💧, 25.6, 29)                             ## the stream of mud from the pipe, onto his head
+    place(CONSOLE[0], CONX[0], DECK - 3.5)
+    place(CONSOLE[1], CONX[1], DECK - 3.5)
+    place(CONSOLE[0], CONX[2], DECK - 3.5)
+    place(SCREEN[0], 40.5, DECK - 4)
+    place(WALKER, 46, DECK - 4.5)
+    place(WALKER, 70, BANK - 4.5 + 0.5)
+    place(WALKER, 104, BANK - 4.5 + 0.5, flip=True)
+    place(DRONE[0], 26, 24)                         ## drones hover over the stage and the floor
+    place(DRONE[1], 76, 22)
+    place(DRONE[0], 112, 34)
+
+## ---------------------------------------------------------------- the rooms (above the stage: the camera cuts to them for close-ups)
+RW, RH = 40, 22.5
+ROOMX = [0, 45, 90]
+ROOMY = [-36, -64, -92, -120]
+place(sq("room_a", "hypno_tunnel_*.svg", RW, RH, 12), ROOMX[0], ROOMY[0])
+place(sq("bigface_a", "bigface_0_*.svg", 26, 18.9, 8), ROOMX[0] + 7, ROOMY[0] + 1.8)
+place(sq("room_b", "hypno_spiral_*.svg", RW, RH, 12), ROOMX[1], ROOMY[0])
+place(sq("bigview", "scope_view_*.svg", 20, 20, 6), ROOMX[1] + 10, ROOMY[0] + 1.25)
+place(sq("room_c", "hypno_sunburst_*.svg", RW, RH, 12), ROOMX[2], ROOMY[0])
+place(sq("bighead", "robot_head0_*.svg", 20, 20, 5), ROOMX[2] + 10, ROOMY[0] + 1.25)
+place(sq("room_d", "hypno_glitch_*.svg", RW, RH, 12), ROOMX[0], ROOMY[1])
+place(sq("bigtank", "glass_tank0_*.svg", 16.7, 20, 5), ROOMX[0] + 11.65, ROOMY[1] + 1.25)
+place(sq("room_e", "hypno_grid_*.svg", RW, RH, 12), ROOMX[1], ROOMY[1])
+place(sq("bigdna_a", "helix_dna0_*.svg", 10, 20, 6), ROOMX[1] + 5, ROOMY[1] + 1.25)
+place(sq("bigdna_b", "helix_dna1_*.svg", 10, 20, 6), ROOMX[1] + 15, ROOMY[1] + 1.25)
+place(sq("bigdna_c", "helix_dna2_*.svg", 10, 20, 6), ROOMX[1] + 25, ROOMY[1] + 1.25)
+place(sq("room_f", "hypno_checker_*.svg", RW, RH, 12), ROOMX[2], ROOMY[1])
+place(sq("bigatom", "reactor_atom_*.svg", 20, 20, 6), ROOMX[2] + 10, ROOMY[1] + 1.25)
+place(sq("bigface_b", "bigface_2_*.svg", 8, 5.8, 8), ROOMX[2] + 2, ROOMY[1] + 1)
+## the close-ups of lips and teeth moving to a fast beat (16 frames, 4 beats a loop), and of the eye
+place(sq("room_g", "hypno_spiral_*.svg", RW, RH, 12), ROOMX[0], ROOMY[2])
+place(sq("mouth_a", "mouth_grin_*.svg", RW, RH, 16), ROOMX[0], ROOMY[2])
+place(sq("room_h", "hypno_sunburst_*.svg", RW, RH, 12), ROOMX[1], ROOMY[2])
+place(sq("mouth_b", "mouth_lick_*.svg", RW, RH, 16), ROOMX[1], ROOMY[2])
+place(sq("eyeflip", "eye_flip_*.svg", RW, RH, 12), ROOMX[2], ROOMY[2])         ## the scene that looks like an eye, flipping to the close-up of the eye and back
+place(sq("room_j", "hypno_tunnel_*.svg", RW, RH, 12), ROOMX[0], ROOMY[3])
+place(sq("mouth_c", "mouth_sing_*.svg", RW, RH, 16), ROOMX[0], ROOMY[3])
+place(sq("eyeclose", "eye_close0_*.svg", RW, RH, 16), ROOMX[1], ROOMY[3])
+place(sq("eyemachine", "eye_machine_*.svg", RW, RH, 16), ROOMX[2], ROOMY[3])
+
+## ---------------------------------------------------------------- the scene
+scene("stage", seconds=24, fps=12, view=(40, 22), bpm=140)
+cam(0, 50, 40, 0.5)                    ## wide: the stage, the wall of windows, the lab floor
+cam(6, 52, 40, 0.5)
+cam(10, 28, 40, 1.0)                   ## the mad scientist between his tanks
+cam(13, 28, 40, 1.6)                   ## closer
+cam(15, 90, 38, 1.0)                   ## along the bench of glassware
+cam(19, 80, 45, 1.25)                  ## over the dancing floor
+cam(24, 62, 42, 0.55)
+fx(0, 24, "vignette", 1.0)
+fx(0, 24, "grain", 0.3)
+
+## the random director (open the exported page with  #chaos=7 ; see tools/levelang/README.md)
+chaos(shots=[(50, 40, 0.5), (28, 40, 1.0), (28, 41, 1.7), (90, 38, 1.0), (80, 46, 1.2), (62, 43, 0.6), (30, 30, 0.9), (100, 28, 0.9)],
+      singer=(26.8, 43), pit=(LIP + 3, W - 4, BANK + 0.5), crowd=CROWD + CROWD + ZOMBIE,
+      lights=[(18, 6), (38, 4), (54, 6)], floor=DECK, grain=0.3,
+      rooms=[(ROOMX[i % 3], ROOMY[i // 3], RW, RH) for i in range(12)] + [(ROOMX[i % 3], ROOMY[i // 3], RW, RH) for i in (6, 7, 8, 8, 10, 9)],     ## the lips and the flipping eye come up more often
+      rigs=[(CONX[0], DECK - 3.5, 7, 3.5), (CONX[1], DECK - 3.5, 7, 3.5), (CONX[2], DECK - 3.5, 7, 3.5)],
+      throw=1.8)                                                       ## volleys of mud from the crowd at the crowd, the stage and the band
