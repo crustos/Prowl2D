@@ -1,0 +1,232 @@
+## AlienAbduction: a night on a muddy farm. On the stage (the barn's stage, left) a cyclops sings under a saucer's beam, a band of greys, tall ones and blobs at the consoles;
+## in the field (right) the villagers, the aliens and the cows dance in the mud and the corn, while saucers beam up a cow, a farmer and a bale of hay. A mothership hangs over it all.
+## Everything is drawn by artlib/ (the acid look), with the mud of NIN: it runs over the floors, is thrown by the crowd, cakes everybody.
+## Run  python3 make_assets.py  first (it draws the frames in svg/).
+##   python3 ../../tools/levelang export-html stage.lvl -o alienabduction_chaos.html
+##   python3 ../../tools/levelang scene stage.lvl --sheet /tmp/stage.png --at 0,10,13,15,19,22
+meta(width=130, height=150)
+background("#120e2a", "#2a2050")
+
+W, H = 130, 58
+DECK = 48                       ## the top of the stage floor (planks)
+BANK = 53                       ## the top of the field's mud
+LIP = 56                        ## x where the stage ends and the field begins
+
+## ---------------------------------------------------------------- tiles
+def mk(name, *attrs):
+    return __tile__(name, "", list(attrs))
+
+def sq(name, pattern, w, h, fps=5):
+    return mk(name, svgs("svg/" + pattern, fps=fps), size(w, h))
+
+def E(name, w, h, fps=5):                                ## an animated loop: svg/NAME_*.svg
+    return sq(name, name + "_*.svg", w, h, fps)
+
+def 🪵 -> fill("#4a3624"), solid:
+
+def 🟫 -> fill("#33241a"), solid:
+
+def ⬛ -> fill("#0e0a22"), bg:
+
+def 🟣 -> fill("#1a1438"), bg:
+
+def 🟪 -> fill("#241c4a"), bg:
+
+def 🌊 -> svgs("svg/mud_*.svg", fps=8), size(8, 2):
+
+def 💧 -> svgs("svg/fall_*.svg", fps=12), size(2, 8):
+
+def 🔲 -> svg:
+<svg viewBox="0 0 1 1"></svg>
+
+## the people: villagers, aliens, cows
+CROWD = [sq("crowd" + str(i), "crowd_" + str(i) + "_*.svg", 2.7, 3.55, 12) for i in range(11)]
+CROWD_FAR = [sq("crowdfar" + str(i), "crowdfar_" + str(i) + "_*.svg", 2.7, 3.55, 6) for i in range(11)]
+HERO = sq("hero", "hero_*.svg", 8.4, 11, 16)
+BAND = [sq("band" + str(i), "band_" + str(i) + "_*.svg", 5.3, 7, 12) for i in range(3)]
+COW_DANCE = [sq("cowd0", "cow_dance0_*.svg", 6.5, 4.55, 12), sq("cowd1", "cow_dance1_*.svg", 6.5, 4.55, 12)]
+COW_FLOAT, COW_STAND = E("cow_float", 6, 4.2), E("cow_stand", 6, 4.2)
+
+## the sky and what is in it
+SKY = sq("sky", "sky_night_*.svg", 96, 54, 8)
+MOTHER = E("ufo_mother", 12, 5)
+SAUCER = [E("ufo_saucer_a", 6, 3), E("ufo_saucer_b", 6, 3), E("ufo_saucer_c", 6, 3)]
+BEAM = E("ufo_beam", 6, 10)
+LIFT = [sq("lift_cow", "abduct_cow_*.svg", 6, 10, 8), sq("lift_person", "abduct_person_*.svg", 6, 10, 8), sq("lift_bale", "abduct_bale_*.svg", 6, 10, 8)]
+BATS = E("bats_swarm", 8, 5, 12)
+
+## the farm
+CORN, BARN, BARN2, WINDMILL, SILO = E("farm_corn", 4, 5), E("farm_barn", 7, 5.5), E("farm_barn2", 7, 5.5), E("farm_windmill", 4, 6.5), E("farm_silo", 2.5, 6)
+SCARECROW, CIRCLE = E("farm_scarecrow", 3, 5), E("farm_circle", 8, 3)
+BARREL, TREE, FENCE, SIREN = E("fire_barrel", 4, 6), E("dead_tree", 6, 7.5), E("dead_fence", 6, 3), E("alarm_siren", 5, 5)
+CONSOLE = sq("console", "alarm_console_*.svg", 7, 3.5, 12)
+
+## ---------------------------------------------------------------- the ground
+place(🔲, 0, -104)
+place(🔲, W - 1, H - 1)
+for cx in range(0, LIP):                           ## the stage: planks
+    for cy in range(DECK, H):
+        place(🪵, cx, cy)
+for cx in range(LIP, W):                           ## the field: mud
+    for cy in range(BANK, H):
+        place(🟫, cx, cy)
+for cy in range(DECK, BANK):                       ## the step down
+    place(🪵, LIP, cy)
+skin(🪵, wobble=0.0, corner=0.05, outline="#1a1008", outline_width=0.12, seed=2)
+skin(🟫, wobble=0.18, outline="#1d130c", outline_width=0.12, seed=5)
+
+## ---------------------------------------------------------------- the night: stars, hills, the mothership
+with layer("sky", parallax=0.15, parallax_y=1.0):
+    place(SKY, -40, -45, size=(210, 118))
+with layer("mothership", parallax=0.3, parallax_y=1.0):
+    place(MOTHER, 44, -12, size=(54, 22.5))
+    place(BATS, 96, 4, size=(14, 8.75))
+with layer("hills", parallax=0.5, parallax_y=1.0):
+    place(⬛, -10, 36, size=(150, 30))
+    place(🟣, -10, 39, size=(150, 30))
+with layer("sat", parallax=1.0):
+    place(🟪, -2, 40, size=(W + 4, BANK - 40))         ## the dark ground behind everything
+
+## ---------------------------------------------------------------- what hovers: the saucers, their beams
+with layer("saucers", parallax=1.0):
+    place(BEAM, 25.4, 10, size=(10, 27))               ## the beam on the singer: a saucer floats over the stage
+    place(SAUCER[0], 25.4, 5, size=(10, 5))
+    for sx, sy, k in ((66, 17, 0), (89, 19, 1), (111, 16, 2)):                ## three abductions over the field: a cow, a farmer, a bale of hay
+        place(LIFT[k], sx - 5, sy + 4.4, size=(10, 28))
+        place(SAUCER[(k + 1) % 3], sx - 5, sy, size=(10, 5))
+
+## ---------------------------------------------------------------- the stage: barn, silo, windmill, scarecrow, the fire barrels
+with layer("stage_back", parallax=1.0):
+    place(BARN, -1, DECK - 21, size=(26, 20.4))
+    place(SIREN, 7, DECK - 25.5, size=(3.4, 3.4))
+    place(SILO, 25.2, DECK - 9.6, size=(4, 9.6))
+    place(WINDMILL, 44, DECK - 11, size=(6.8, 11))
+    place(SCARECROW, 51, DECK - 5.4, size=(3.2, 5.4))
+    place(BARREL, 22, DECK - 4.2, size=(2.8, 4.2))
+    place(BARREL, 38.5, DECK - 4.2, size=(2.8, 4.2))
+    place(HERO, 26.4, DECK - 11 * 0.957)             ## the cyclops, centre stage, in the beam
+
+## ---------------------------------------------------------------- the field: corn, a crop circle, the crowd
+with layer("fence", parallax=1.0, haze=("#241c4a", 0.4)):
+    for fx0 in range(57, 130, 6):
+        place(FENCE, fx0, BANK - 8.4, size=(6, 3))
+seed(5)
+with layer("corn_far", parallax=1.0, haze=("#241c4a", 0.35)):
+    cx = LIP + 1
+    while cx < W - 1:
+        if chance(0.6):
+            place(CORN, cx + rand() * 0.8, BANK - 3.0 - 4.4 + rand() * 0.8, size=(3.2, 4.0), flip=chance(0.5))
+        cx += 3.0
+with layer("circle", parallax=1.0):
+    place(CIRCLE, 82, BANK - 2.6, size=(22, 8.25))
+
+seed(8)
+def at(tile, x, feet, h, flip=True):               ## the people are 70 x 92 (feet at 95.7% of the height)
+    place(tile, x, feet - 0.957 * h, size=(h * 0.76, h), flip=flip)
+
+with layer("crowd_far", parallax=1.0, haze=("#241c4a", 0.3)):
+    cx = LIP + 3
+    while cx < W - 1:
+        if chance(0.9):
+            at(choice(CROWD_FAR), cx + rand() * 0.6, BANK - 2.6, 1.9 + rand() * 0.3)
+        cx += 1.1
+with layer("crowd_mid", parallax=1.0, haze=("#241c4a", 0.12)):
+    cx = LIP + 2
+    while cx < W - 1:
+        if chance(0.85):
+            at(choice(CROWD_FAR), cx + rand() * 0.7, BANK - 1.0, 2.6 + rand() * 0.4)
+        cx += 1.2
+with layer("crowd_near", parallax=1.0):
+    cx = LIP + 1.5
+    while cx < W - 1:
+        if chance(0.9):
+            at(choice(CROWD), cx + rand() * 1.1, BANK + 0.5, 3.5 + rand() * 0.6, flip=chance(0.9))
+        cx += 1.8
+with layer("cows", parallax=1.0):                    ## the cows: dancing in the mud, and floating
+    place(COW_DANCE[0], 64, BANK + 0.4 - 0.943 * 4.55)
+    place(COW_DANCE[1], 96, BANK + 0.4 - 0.943 * 4.55, flip=True)
+    place(COW_DANCE[0], 118, BANK + 0.4 - 0.943 * 4.55)
+    place(COW_FLOAT, 74, 33)
+    place(COW_FLOAT, 102, 28, flip=True)
+    place(COW_STAND, 58, BANK - 4.2 + 0.2)
+    place(COW_FLOAT, 24.6, 27)                      ## a cow rising in the singer's beam, over the cyclops
+    place(COW_DANCE[1], 33.6, DECK - 0.943 * 4.55 + 0.2, flip=True)   ## and one dancing on the stage with the band
+
+## ---------------------------------------------------------------- the mud: it floods the stage, runs over the lip and fills the field
+for cx in range(0, LIP, 8):
+    place(🌊, cx, DECK - 1.15)
+for cy in range(DECK - 1, BANK - 1, 8):
+    place(💧, LIP - 1, cy)
+for cx in range(LIP, W, 8):
+    place(🌊, cx, BANK - 1.2)
+
+## ---------------------------------------------------------------- in front: the band at the consoles, the dead tree and the fence at the edge
+CONX = [3, 14, 39]
+with layer("band", parallax=1.0, over=True):
+    place(BAND[0], CONX[0] + 0.9, DECK - 0.2 - 0.957 * 7)
+    place(BAND[1], CONX[1] + 1.0, DECK - 0.2 - 0.957 * 7, flip=True)
+    place(BAND[2], CONX[2] + 1.0, DECK - 0.2 - 0.957 * 6.6, size=(5.0, 6.6))
+    place(CONSOLE, CONX[0], DECK - 3.5)
+    place(CONSOLE, CONX[1], DECK - 3.5)
+    place(CONSOLE, CONX[2], DECK - 3.5)
+    place(TREE, 52, DECK - 7.5, size=(6, 7.5))
+
+## ---------------------------------------------------------------- the rooms (above the stage: the camera cuts to them for close-ups)
+RW, RH = 40, 22.5
+ROOMX = [0, 45, 90]
+ROOMY = [-36, -64, -92, -120, -148, -176]
+place(sq("room_a", "hypno_spiral_*.svg", RW, RH, 12), ROOMX[0], ROOMY[0])
+place(sq("pt_grey", "portrait_grey0_*.svg", RW, RH, 16), ROOMX[0], ROOMY[0])
+place(sq("room_b", "hypno_sunburst_*.svg", RW, RH, 12), ROOMX[1], ROOMY[0])
+place(sq("pt_cyclops", "portrait_cyclops_*.svg", RW, RH, 16), ROOMX[1], ROOMY[0])
+place(sq("room_c", "hypno_checker_*.svg", RW, RH, 12), ROOMX[2], ROOMY[0])
+place(sq("pt_blob", "portrait_blob_*.svg", RW, RH, 16), ROOMX[2], ROOMY[0])
+place(sq("room_d", "hypno_grid_*.svg", RW, RH, 12), ROOMX[0], ROOMY[1])
+place(sq("pt_cow", "portrait_cow_*.svg", RW, RH, 16), ROOMX[0], ROOMY[1])
+place(sq("room_e", "sky_planet_*.svg", RW, RH, 12), ROOMX[1], ROOMY[1])               ## the mothership over a planet, a cow in the beam
+place(MOTHER, ROOMX[1] + 4, ROOMY[1] + 1.5, size=(32, 13.3))
+place(LIFT[0], ROOMX[1] + 15.5, ROOMY[1] + 12, size=(9, 15))
+place(sq("room_f", "eye_flip_*.svg", RW, RH, 12), ROOMX[2], ROOMY[1])                    ## the scene that looks like an eye, flipping to the close-up of the eye and back
+place(sq("room_g", "hypno_tunnel_*.svg", RW, RH, 12), ROOMX[0], ROOMY[2])
+place(sq("mouth_a", "mouth_lick_*.svg", RW, RH, 16), ROOMX[0], ROOMY[2])
+place(sq("room_h", "hypno_sunburst_*.svg", RW, RH, 12), ROOMX[1], ROOMY[2])
+place(sq("mouth_b", "mouth_grin_*.svg", RW, RH, 16), ROOMX[1], ROOMY[2])
+place(sq("room_i", "sky_galaxy_*.svg", RW, RH, 12), ROOMX[2], ROOMY[2])                 ## three saucers over a galaxy
+place(SAUCER[0], ROOMX[2] + 3, ROOMY[2] + 3, size=(12, 6))
+place(SAUCER[1], ROOMX[2] + 25, ROOMY[2] + 5, size=(12, 6))
+place(SAUCER[2], ROOMX[2] + 13, ROOMY[2] + 13, size=(14, 7))
+
+## what happens to the cows after the beam takes them (six scenes inside the mothership)
+FATE = ["probe", "tank", "mill", "clone", "party", "orbit"]
+place(sq("fate_0", "fate_probe_*.svg", RW, RH, 16), ROOMX[0], ROOMY[3])
+place(sq("fate_1", "fate_tank_*.svg", RW, RH, 16), ROOMX[1], ROOMY[3])
+place(sq("fate_2", "fate_mill_*.svg", RW, RH, 16), ROOMX[2], ROOMY[3])
+place(sq("fate_3", "fate_clone_*.svg", RW, RH, 16), ROOMX[0], ROOMY[4])
+place(sq("fate_4", "fate_party_*.svg", RW, RH, 16), ROOMX[1], ROOMY[4])
+place(sq("fate_5", "fate_orbit_*.svg", RW, RH, 16), ROOMX[2], ROOMY[4])
+
+## cow and alien face to face (a big cow face beside a grey, the cyclops, the blob, on a hypnotic backdrop)
+for i, (pat, back) in enumerate((("portrait_grey1", "hypno_tunnel"), ("portrait_cyclops", "hypno_spiral"), ("portrait_blob", "hypno_sunburst"))):
+    place(sq("duo_back" + str(i), back + "_*.svg", RW, RH, 12), ROOMX[i], ROOMY[5])
+    place(sq("duo_cow" + str(i), "portrait_cow_*.svg", RW, RH, 16), ROOMX[i] - 7, ROOMY[5] + 3, size=(RW * 0.82, RH * 0.82))
+    place(sq("duo_al" + str(i), pat + "_*.svg", RW, RH, 16), ROOMX[i] + 8, ROOMY[5] + 3, size=(RW * 0.82, RH * 0.82))
+
+## ---------------------------------------------------------------- the scene
+scene("stage", seconds=24, fps=12, view=(40, 22), bpm=140)
+cam(0, 50, 40, 0.5)                    ## wide: the stage, the saucers over the field
+cam(6, 52, 40, 0.5)
+cam(10, 30, 36, 1.0)                   ## the cyclops in his beam
+cam(13, 30, 38, 1.7)                   ## closer
+cam(15, 88, 34, 0.9)                   ## the abductions
+cam(19, 80, 45, 1.25)                  ## over the dancing field
+cam(24, 62, 42, 0.55)
+fx(0, 24, "vignette", 1.0)
+fx(0, 24, "grain", 0.3)
+
+## the random director (open the exported page with  #chaos=7 ; see tools/levelang/README.md)
+chaos(shots=[(50, 40, 0.5), (30, 38, 1.0), (30, 40, 1.8), (30, 30, 1.6), (36, 44, 2.0), (88, 34, 0.9), (27, 33, 2.2), (76, 34, 1.7), (104, 30, 1.7), (110, 32, 0.9)],
+      singer=(30.6, 43), pit=None, crowd=CROWD[6:],
+      lights=[(16, 6), (30, 6), (52, 6)], floor=DECK, grain=0.3,
+      rooms=[(ROOMX[i % 3], ROOMY[i // 3], RW, RH) for i in range(18)] + [(ROOMX[i % 3], ROOMY[i // 3], RW, RH) for i in (0, 1, 2, 5, 4, 6)] + [(ROOMX[i % 3], ROOMY[i // 3], RW, RH) for i in range(9, 18)] * 2,
+      rigs=[(CONX[0], DECK - 3.5, 7, 3.5), (CONX[1], DECK - 3.5, 7, 3.5), (CONX[2], DECK - 3.5, 7, 3.5)],
+      throw=0.8)                                                       ## volleys of mud from the crowd at the crowd, the stage and the band
